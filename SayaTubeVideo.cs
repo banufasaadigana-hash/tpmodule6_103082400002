@@ -21,7 +21,20 @@ namespace tpmodule6_103082400002
 
         public void IncreasePlayCount(int increment)
         {
-            playCount += increment;
+            if (increment > 10000000)
+                throw new ArgumentException("Increment maksimal 10.000.000 per panggilan");
+
+            try
+            {
+                checked
+                {
+                    playCount += increment;
+                }
+            }
+            catch (OverflowException)
+            {
+                Console.WriteLine("Error: Terjadi overflow pada playCount");
+            }
         }
 
         public void PrintVideoDetails()
